@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Point R1 — Cardápio Digital</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --orange: #F2851A;
+      --dark: #2F2F2D;
+      --white: #ffffff;
+      --black: #000000;
+    }
+
+    html,body{
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--white);
+      color:var(--dark);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Header */
+    .brand-bar{ background: linear-gradient(90deg,var(--dark), #141413); color:var(--white); }
+    .brand-title{ color:var(--orange); font-weight:700; font-size:1.25rem; }
+    .address{ font-size:0.85rem; color:rgba(255,255,255,0.9); }
+
+    .container-main{ padding-top:14px; padding-bottom:80px; }
+
+    .cat-title{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px 10px; border-left:4px solid var(--orange);
+      cursor:pointer; margin-top:12px; background:transparent;
+    }
+    .cat-title h3{ margin:0; font-size:1rem; }
+    .cat-title .chev{ font-size:1.1rem; color:var(--dark); }
+
+    .product-card{
+      border:1px solid #eee; border-radius:10px; padding:12px; background:#fff; color:var(--dark);
+      margin-bottom:10px;
+    }
+    .price-badge{ background:var(--orange); color:#fff; padding:6px 10px; border-radius:8px; font-weight:600; }
+
+    .btn-orange{ background:var(--orange); border:0; color:var(--white); }
+    .btn-dark{ background:var(--dark); border:0; color:var(--white); }
+
+    /* Floating cart button */
+    #cartFloatingBtn{
+      position:fixed; right:18px; bottom:18px; z-index:1400;
+      border-radius:50px; padding:12px 16px; box-shadow:0 8px 24px rgba(0,0,0,0.18);
+      background:var(--orange); color:#fff; border:0;
+    }
+    #cartBadge{ background:#dc3545; color:#fff; border-radius:999px; padding:2px 7px; font-size:0.8rem; margin-left:8px; }
+
+    .modal-content{ border-radius:12px; }
+
+    /* grid */
+    @media (max-width:767px){ .product-grid{ grid-template-columns:1fr; } }
+    @media (min-width:768px){ .product-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } }
+
+    footer{ margin-top:30px; padding:18px 12px; background:#f7f7f7; color:#333; border-top:1px solid #eee; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="brand-bar py-3">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div>
+        <div class="brand-title">Point R1 - Cardápio Digital</div>
+        <div class="address">Rua Um, 524 — Parque Caiubura, Bertioga - SP • CEP 11250-992</div>
+      </div>
+      <div class="text-end d-none d-md-block">
+        <div class="small">Atendimento</div>
+        <div class="fw-bold">(13) 99767-5566</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container container-main">
+    <div class="row g-3">
+      <section class="col-12">
+        <!-- CATEGORIES -->
+        <!-- Tradicionais -->
+        <div class="cat-title" data-target="#tradicionais"><h3>Tradicionais</h3><div class="chev">▸</div></div>
+        <div id="tradicionais" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Burguer</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 14,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-burguer">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Salada</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 17,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-salada">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Frango</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 17,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-frango">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Egg</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 18,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-egg">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Bacon</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 19,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-bacon">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Bacon Egg</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 21,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-bacon-egg">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">X Tudão</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 35,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="x-tudao">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Especiais -->
+        <div class="cat-title" data-target="#especiais"><h3>Especiais</h3><div class="chev">▸</div></div>
+        <div id="especiais" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-bold">Burguer R7</div>
+                <div class="small text-muted">Pão Brioche, maionese da casa, queijo prato, cebola caramelizada, alface e tomate</div>
+              </div>
+              <div class="text-end">
+                <div class="price-badge">R$ 20,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="burguer-r7">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-bold">Burguer R1</div>
+                <div class="small text-muted">Pão brioche, maionese da casa, cebola roxa, queijo prato, picles, onion crispy, alface e tomate</div>
+              </div>
+              <div class="text-end">
+                <div class="price-badge">R$ 23,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="burguer-r1">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">BBQ Bacon</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 25,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="bbq-bacon">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">BM</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 27,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="bm">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">Abracadabra</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 28,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="abracadabra">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div><div class="fw-bold">Black R1</div></div>
+              <div class="text-end">
+                <div class="price-badge">R$ 33,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="black-r1">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salgados -->
+        <div class="cat-title" data-target="#salgados"><h3>Salgados</h3><div class="chev">▸</div></div>
+        <div id="salgados" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Coxinha</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 10,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="coxinha">Adicionar</button>
+              </div>
+            </div>
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Maravilha</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 10,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="maravilha">Adicionar</button>
+              </div>
+            </div>
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Porção tamanho festa</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 20,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="porcao-festa">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Porções -->
+        <div class="cat-title" data-target="#porcoes"><h3>Porções</h3><div class="chev">▸</div></div>
+        <div id="porcoes" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Batata Frita Simples P</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 10,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="batata-p">Adicionar</button>
+              </div>
+            </div>
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Batata Frita Simples M</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 15,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="batata-m">Adicionar</button>
+              </div>
+            </div>
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Batata Frita Simples G</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 25,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="batata-g">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Batata com cheddar e bacon P</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 20,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="bat-cheddar-p">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Batata com cheddar e bacon M</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 25,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="bat-cheddar-m">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Batata com cheddar e bacon G</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 36,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="bat-cheddar-g">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combos -->
+        <div class="cat-title" data-target="#combos"><h3>Combos</h3><div class="chev">▸</div></div>
+        <div id="combos" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Combo clássico</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 29,90</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="combo-classico">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Combo R1</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 34,90</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="combo-r1">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Combo BBQ</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 44,90</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="combo-bbq">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Combo Kids</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 29,90</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="combo-kids">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pastéis -->
+        <div class="cat-title" data-target="#pasteis"><h3>Pastéis</h3><div class="chev">▸</div></div>
+        <div id="pasteis" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Pastel Queijo</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 12,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="pastel-queijo">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Pastel Pizza</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 15,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="pastel-pizza">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Pastel Carne</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 17,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="pastel-carne">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Pastel Carne com Queijo</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 20,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="pastel-carne-queijo">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doces -->
+        <div class="cat-title" data-target="#doces"><h3>Doces</h3><div class="chev">▸</div></div>
+        <div id="doces" class="category-list" style="display:none;">
+          <div class="product-grid">
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Pudim</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 7,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="pudim">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Bolo Fatia</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 12,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="bolo-fatia">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Tortinha</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 7,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="tortinha">Adicionar</button>
+              </div>
+            </div>
+
+            <div class="product-card d-flex justify-content-between align-items-start">
+              <div class="fw-bold">Copo da felicidade</div>
+              <div class="text-end">
+                <div class="price-badge">R$ 12,00</div>
+                <button class="btn btn-sm btn-orange mt-2 add-to-cart" data-id="copo-felicidade">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <footer class="mt-4">
+      <div class="container d-flex justify-content-between align-items-center">
+        <div>© <strong>Point R1</strong></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating cart button -->
+  <button id="cartFloatingBtn" aria-label="Abrir carrinho">
+    🛒 Carrinho <span id="cartBadge">0</span>
+  </button>
+
+  <!-- CART MODAL -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Seu Carrinho</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartItemsContainer">
+            <div class="text-center text-muted">Nenhum item no carrinho.</div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="fw-bold">Total</div>
+            <div id="cartTotal" class="fw-bold">R$ 0,00</div>
+          </div>
+
+          <hr />
+
+          <h6>Dados para entrega</h6>
+          <form id="orderForm">
+            <div class="mb-2">
+              <label class="form-label small">Nome</label>
+              <input id="custName" class="form-control form-control-sm" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Telefone</label>
+              <input id="custPhone" class="form-control form-control-sm" required placeholder="(xx) xxxxx-xxxx" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Endereço (rua, nº, complemento)</label>
+              <input id="custAddress" class="form-control form-control-sm" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Bairro</label>
+              <select id="custNeighborhood" class="form-select form-select-sm" required>
+                <option value="">Selecione</option>
+                <option>Caiubura</option>
+                <option>São Joao</option>
+                <option>Centro</option>
+                <option>Jardim Vicente de Carvalho</option>
+                <option>Albatroz</option>
+                <option>Maitinga</option>
+                <option>Rio da Praia</option>
+                <option>Buriqui Costa Nativa</option>
+                <option>Jardim Raphael</option>
+                <option>Bairro Chácaras</option>
+                <option>Vista Linda</option>
+                <option>Indaiá</option>
+                <option>Riviera</option>
+                <option>São Lourenço</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Forma de pagamento</label>
+              <select id="paymentMethod" class="form-select form-select-sm" required>
+                <option value="">Selecione</option>
+                <option value="pix">PIX</option>
+                <option value="cartao">Cartão</option>
+                <option value="dinheiro">Dinheiro</option>
+              </select>
+            </div>
+            <div class="mb-2 collapse" id="trocoWrap">
+              <label class="form-label small">Troco para quanto?</label>
+              <input id="trocoValue" type="number" min="0" step="0.01" class="form-control form-control-sm" />
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label small">Observação (opcional)</label>
+              <textarea id="obs" rows="2" class="form-control form-control-sm"></textarea>
+            </div>
+
+          </form>
+
+        </div>
+        <div class="modal-footer">
+          <button id="clearCartBtn" type="button" class="btn btn-outline-danger">Limpar</button>
+          <button id="sendWhatsBtn" type="button" class="btn btn-dark">Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Main JS (puro) -->
+  <script>
+    // ===== DATA: produto -> id mapping (preços reais) =====
+    const products = {
+      'x-burguer': {name:'X Burguer', price:14.00},
+      'x-salada': {name:'X Salada', price:17.00},
+      'x-frango': {name:'X Frango', price:17.00},
+      'x-egg': {name:'X Egg', price:18.00},
+      'x-bacon': {name:'X Bacon', price:19.00},
+      'x-bacon-egg': {name:'X Bacon Egg', price:21.00},
+      'x-tudao': {name:'X Tudão', price:35.00},
+
+      'burguer-r7': {name:'Burguer R7', price:20.00},
+      'burguer-r1': {name:'Burguer R1', price:23.00},
+      'bbq-bacon': {name:'BBQ Bacon', price:25.00},
+      'bm': {name:'BM', price:27.00},
+      'abracadabra': {name:'Abracadabra', price:28.00},
+      'black-r1': {name:'Black R1', price:33.00},
+
+      'coxinha': {name:'Coxinha', price:10.00},
+      'maravilha': {name:'Maravilha', price:10.00},
+      'porcao-festa': {name:'Porção tamanho festa', price:20.00},
+
+      'batata-p': {name:'Batata Frita Simples P', price:10.00},
+      'batata-m': {name:'Batata Frita Simples M', price:15.00},
+      'batata-g': {name:'Batata Frita Simples G', price:25.00},
+      'bat-cheddar-p': {name:'Batata c/ cheddar e bacon P', price:20.00},
+      'bat-cheddar-m': {name:'Batata c/ cheddar e bacon M', price:25.00},
+      'bat-cheddar-g': {name:'Batata c/ cheddar e bacon G', price:36.00},
+
+      'combo-classico': {name:'Combo clássico', price:29.90},
+      'combo-r1': {name:'Combo R1', price:34.90},
+      'combo-bbq': {name:'Combo BBQ', price:44.90},
+      'combo-kids': {name:'Combo Kids', price:29.90},
+
+      'pastel-queijo': {name:'Pastel Queijo', price:12.00},
+      'pastel-pizza': {name:'Pastel Pizza', price:15.00},
+      'pastel-carne': {name:'Pastel Carne', price:17.00},
+      'pastel-carne-queijo': {name:'Pastel Carne c/ Queijo', price:20.00},
+
+      'pudim': {name:'Pudim', price:7.00},
+      'bolo-fatia': {name:'Bolo Fatia', price:12.00},
+      'tortinha': {name:'Tortinha', price:7.00},
+      'copo-felicidade': {name:'Copo da felicidade', price:12.00}
+    };
+
+    // ===== state =====
+    let cart = {}; // id -> {id, name, price, qty}
+    const cartModalEl = document.getElementById('cartModal');
+    const cartModal = new bootstrap.Modal(cartModalEl);
+    const cartBadge = document.getElementById('cartBadge');
+
+    // formatador
+    const formatBRL = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+
+    // Atualiza badge do botão flutuante
+    function updateBadge(){
+      const qty = Object.values(cart).reduce((s,i)=> s + i.qty, 0);
+      cartBadge.textContent = qty;
+    }
+
+    // Render do carrinho dentro do modal
+    function renderCart(){
+      const container = document.getElementById('cartItemsContainer');
+      container.innerHTML = '';
+      const items = Object.values(cart);
+      if(items.length === 0){
+        container.innerHTML = '<div class=\"text-center text-muted\">Nenhum item no carrinho.</div>';
+        document.getElementById('cartTotal').textContent = formatBRL(0);
+        updateBadge();
+        return;
+      }
+
+      const list = document.createElement('div');
+      list.className = 'list-group';
+      let total = 0;
+
+      items.forEach(it => {
+        total += it.price * it.qty;
+        const row = document.createElement('div');
+        row.className = 'list-group-item d-flex justify-content-between align-items-center';
+        row.innerHTML = `
+          <div style="min-width:60%">
+            <div class="fw-bold small">${it.name}</div>
+            <div class="small text-muted">${formatBRL(it.price)} cada — Subtotal: ${formatBRL(it.price * it.qty)}</div>
+          </div>
+          <div class="text-end" style="min-width:120px">
+            <div class="input-group input-group-sm mb-2">
+              <button class="btn btn-outline-secondary btn-sm qty-minus" data-id="${it.id}">-</button>
+              <input type="number" class="form-control form-control-sm qty-input" value="${it.qty}" min="1" style="width:56px">
+              <button class="btn btn-outline-secondary btn-sm qty-plus" data-id="${it.id}">+</button>
+            </div>
+            <button class="btn btn-sm btn-outline-danger remove-item" data-id="${it.id}">Remover</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      container.appendChild(list);
+      document.getElementById('cartTotal').textContent = formatBRL(total);
+      updateBadge();
+
+      // eventos dos botões dentro do cart
+      container.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', e => removeFromCart(e.currentTarget.dataset.id)));
+      container.querySelectorAll('.qty-plus').forEach(btn => btn.addEventListener('click', e => changeQty(e.currentTarget.dataset.id, 1)));
+      container.querySelectorAll('.qty-minus').forEach(btn => btn.addEventListener('click', e => changeQty(e.currentTarget.dataset.id, -1)));
+      container.querySelectorAll('.qty-input').forEach(input => input.addEventListener('change', e => {
+        const id = e.currentTarget.closest('.list-group-item').querySelector('.remove-item').dataset.id;
+        const v = parseInt(e.currentTarget.value) || 1; setQty(id, v);
+      }));
+    }
+
+    // Adicionar item por id
+    function addToCartById(id, qty=1){
+      const p = products[id]; if(!p) return;
+      if(!cart[id]) cart[id] = { id, name:p.name, price:p.price, qty:0 };
+      cart[id].qty += qty;
+      renderCart();
+    }
+    function removeFromCart(id){ delete cart[id]; renderCart(); }
+    function changeQty(id, delta){ if(!cart[id]) return; cart[id].qty += delta; if(cart[id].qty <= 0) delete cart[id]; renderCart(); }
+    function setQty(id, qty){ if(!cart[id]) return; cart[id].qty = Math.max(1, qty); renderCart(); }
+
+    // Delegação para botões "Adicionar"
+    document.addEventListener('click', e => {
+      const at = e.target.closest('.add-to-cart');
+      if(at){
+        // pegar id a partir do botão: buscamos dataset.id (se não existir, tentamos mapear por texto)
+        const id = at.dataset.id;
+        if(id) addToCartById(id, 1);
+        // feedback rápido
+        at.textContent = 'Adicionado ✓';
+        setTimeout(()=> at.textContent = 'Adicionar', 700);
+      }
+    });
+
+    // Floating cart button logic: desaparecer ao clicar e reaparecer ao fechar modal
+    const cartFloatingBtn = document.getElementById('cartFloatingBtn');
+    cartFloatingBtn.addEventListener('click', () => {
+      cartFloatingBtn.style.display = 'none';
+      cartModal.show();
+    });
+    cartModalEl.addEventListener('hidden.bs.modal', () => {
+      cartFloatingBtn.style.display = 'inline-block';
+    });
+
+    // Clear cart
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      if(confirm('Limpar carrinho?')){ cart = {}; renderCart(); }
+    });
+
+    // Expand/collapse categories
+    document.querySelectorAll('.cat-title').forEach(title => {
+      const target = title.dataset.target;
+      const content = target ? document.querySelector(target) : title.nextElementSibling;
+      if(content) content.style.display = 'none';
+      title.addEventListener('click', () => {
+        if(!content) return;
+        const hidden = content.style.display === 'none';
+        content.style.display = hidden ? 'block' : 'none';
+        title.querySelector('.chev').textContent = hidden ? '▾' : '▸';
+      });
+    });
+
+    // Payment troco toggle
+    document.getElementById('paymentMethod').addEventListener('change', (e) => {
+      const wrap = document.getElementById('trocoWrap');
+      if(e.target.value === 'dinheiro') bootstrap.Collapse.getOrCreateInstance(wrap).show();
+      else bootstrap.Collapse.getOrCreateInstance(wrap).hide();
+    });
+
+    // Send order to WhatsApp
+    document.getElementById('sendWhatsBtn').addEventListener('click', () => {
+      const items = Object.values(cart);
+      if(items.length === 0){ alert('Carrinho vazio. Adicione itens antes de enviar.'); return; }
+
+      // form fields
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const neighborhood = document.getElementById('custNeighborhood').value;
+      const payment = document.getElementById('paymentMethod').value;
+      const troco = document.getElementById('trocoValue').value;
+      const obs = document.getElementById('obs').value.trim();
+
+      if(!name || !phone || !address || !neighborhood || !payment){
+        alert('Por favor, preencha todos os campos obrigatórios.');
+        return;
+      }
+      if(payment === 'dinheiro' && (!troco || parseFloat(troco) < 0)){
+        alert('Informe o valor do troco.');
+        return;
+      }
+
+      // build message
+let total = 0;
+let listText = '';
+
+items.forEach((it, i) => {
+  const subtotal = it.price * it.qty;
+  listText += `${i+1}. ${it.name} — ${formatBRL(it.price)} x ${it.qty} = ${formatBRL(it.price * it.qty)}\n\n`;
+  total += subtotal;
+});
+
+
+      let msg = `📦 *NOVA ENCOMENDA — POINT R1*%0A%0A`;
+      msg += `👤 *Cliente:* ${encodeURIComponent(name)}%0A`;
+      msg += `📞 *Telefone:* ${encodeURIComponent(phone)}%0A`;
+      msg += `📍 *Endereço:* ${encodeURIComponent(address)}%0A`;
+      msg += `🏘 *Bairro:* ${encodeURIComponent(neighborhood)}%0A%0A`;
+      msg += `🛒 *Pedido:*%0A${encodeURIComponent(listText)}%0A`;
+      msg += `💰 *Total:* ${encodeURIComponent(formatBRL(total))}%0A`;
+      msg += `💳 *Pagamento:* ${encodeURIComponent(payment)}%0A`;
+      if(payment === 'dinheiro') msg += `💵 *Troco para:* ${encodeURIComponent(formatBRL(parseFloat(troco)||0))}%0A`;
+      if(obs) msg += `%0A📝 *Observação:* ${encodeURIComponent(obs)}%0A`;
+
+      // your whatsapp number: replace with real number in format 55 + DDD + number (ex: 5513999999999)
+      const phoneNumber = '5513997675566';
+      const url = `https://wa.me/${phoneNumber}?text=${msg}`;
+
+      window.open(url, '_blank');
+    });
+
+    // initial render
+    renderCart();
+  </script>
+</body>
+</html>
